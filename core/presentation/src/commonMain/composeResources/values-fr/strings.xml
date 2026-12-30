@@ -53,6 +53,7 @@
     <string name="release_notes_kind_new">Nouveau</string>
     <string name="release_notes_kind_changed">Modifié</string>
     <string name="release_notes_kind_fixed">Corrigé</string>
+    <string name="release_notes_1_21_1_fixed_conflict_labels">Quand les deux côtés d’un conflit affichaient le même appareil, ils sont désormais nommés « Version actuelle » et « Copie en conflit ».</string>
     <string name="release_notes_1_21_0_new_update_notice">Windows et macOS : MeshSync vous prévient désormais quand une version plus récente est disponible au téléchargement.</string>
     <string name="release_notes_1_20_0_changed_folder_details">Toucher un dossier ouvre désormais ses détails : état, emplacement et, en cas d’échec de la synchronisation, quels fichiers ont échoué et pourquoi. La carte des partages reste à un toucher.</string>
     <string name="release_notes_1_19_0_new_share">Vous pouvez désormais partager des fichiers depuis d’autres applications vers MeshSync : choisissez un dossier synchronisé et les fichiers y sont enregistrés.</string>

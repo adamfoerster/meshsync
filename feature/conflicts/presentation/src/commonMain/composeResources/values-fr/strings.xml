@@ -81,4 +81,16 @@
     <string name="binary_confirm">Confirmer le choix</string>
     <string name="binary_done_one">La version de %1$s a été conservée et sera envoyée aux autres appareils.</string>
     <string name="binary_done_both">Les deux versions ont été conservées : %1$s et %2$s.</string>
+    <string name="side_current">Version actuelle</string>
+    <string name="side_copy">Copie en conflit</string>
+    <string name="text_all_current">Tout de la version actuelle</string>
+    <string name="text_all_copy">Tout de la copie en conflit</string>
+    <string name="text_all_current_at">Tout de la version actuelle\n%1$s</string>
+    <string name="text_all_copy_at">Tout de la copie en conflit\n%1$s</string>
+    <string name="binary_keep_current">Garder la version actuelle</string>
+    <string name="binary_keep_copy">Garder la copie en conflit</string>
+    <string name="binary_keep_current_hint">La version actuelle sera conservée dans l’historique des versions.</string>
+    <string name="binary_keep_copy_hint">La copie en conflit sera conservée dans l’historique des versions.</string>
+    <string name="binary_done_current">La version actuelle a été conservée et sera envoyée aux autres appareils.</string>
+    <string name="binary_done_copy">La copie en conflit a été conservée et sera envoyée aux autres appareils.</string>
 </resources>

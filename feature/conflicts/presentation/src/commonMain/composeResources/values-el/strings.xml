@@ -81,4 +81,16 @@
     <string name="binary_confirm">Επιβεβαίωση επιλογής</string>
     <string name="binary_done_one">Η έκδοση του %1$s διατηρήθηκε και θα σταλεί στις άλλες συσκευές.</string>
     <string name="binary_done_both">Και οι δύο εκδόσεις διατηρήθηκαν: %1$s και %2$s.</string>
+    <string name="side_current">Τρέχουσα έκδοση</string>
+    <string name="side_copy">Αντίγραφο διένεξης</string>
+    <string name="text_all_current">Όλα από την τρέχουσα έκδοση</string>
+    <string name="text_all_copy">Όλα από το αντίγραφο διένεξης</string>
+    <string name="text_all_current_at">Όλα από την τρέχουσα έκδοση\n%1$s</string>
+    <string name="text_all_copy_at">Όλα από το αντίγραφο διένεξης\n%1$s</string>
+    <string name="binary_keep_current">Διατήρηση της τρέχουσας έκδοσης</string>
+    <string name="binary_keep_copy">Διατήρηση του αντιγράφου διένεξης</string>
+    <string name="binary_keep_current_hint">Η τρέχουσα έκδοση θα φυλαχθεί στο ιστορικό εκδόσεων.</string>
+    <string name="binary_keep_copy_hint">Το αντίγραφο διένεξης θα φυλαχθεί στο ιστορικό εκδόσεων.</string>
+    <string name="binary_done_current">Η τρέχουσα έκδοση διατηρήθηκε και θα σταλεί στις άλλες συσκευές.</string>
+    <string name="binary_done_copy">Το αντίγραφο διένεξης διατηρήθηκε και θα σταλεί στις άλλες συσκευές.</string>
 </resources>

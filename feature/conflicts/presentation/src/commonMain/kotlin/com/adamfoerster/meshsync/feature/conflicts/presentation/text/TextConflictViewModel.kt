@@ -13,8 +13,7 @@ import com.adamfoerster.meshsync.feature.conflicts.domain.merge.MergeBlock
 import com.adamfoerster.meshsync.feature.conflicts.domain.merge.MergeDocument
 import com.adamfoerster.meshsync.feature.conflicts.domain.model.Conflict
 import com.adamfoerster.meshsync.feature.conflicts.domain.model.VersionSide
-import com.adamfoerster.meshsync.feature.conflicts.presentation.common.orderedVersions
-import com.adamfoerster.meshsync.feature.conflicts.presentation.common.toUi
+import com.adamfoerster.meshsync.feature.conflicts.presentation.common.versionUis
 import com.adamfoerster.meshsync.feature.conflicts.presentation.common.toUiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -60,7 +59,7 @@ class TextConflictViewModel(
         when (val text = repository.loadText(found)) {
             is Result.Failure -> _state.update { it.copy(phase = ResolverPhase.NOT_FOUND, error = text.error.toUiText()) }
             is Result.Success -> {
-                val (first, second) = found.orderedVersions()
+                val (first, second) = found.versionUis()
                 conflict = found
                 loaded = text.data
                 firstSide = first.side
@@ -71,8 +70,8 @@ class TextConflictViewModel(
                         fileName = found.fileName,
                         folderLabel = found.folderLabel,
                         sameContentNote = found.textDifferences.toUiText(),
-                        first = first.toUi(),
-                        second = second.toUi(),
+                        first = first,
+                        second = second,
                     )
                 }
                 rebuild()
@@ -110,11 +109,12 @@ class TextConflictViewModel(
     private fun startEditing() {
         val doc = document ?: return
         val target = conflict ?: return
+        val sameAuthor = target.current.author?.id == target.copy.author?.id
         // Marker labels end up inside the file, so they use device names rather than UI strings.
         val text = doc.renderWithMarkers(
             resolutions = resolutions(),
-            currentLabel = target.current.author?.name ?: target.fileName,
-            copyLabel = target.copy.author?.name ?: target.copy.path.substringAfterLast('/'),
+            currentLabel = target.current.author?.name?.takeUnless { sameAuthor } ?: target.fileName,
+            copyLabel = target.copy.author?.name?.takeUnless { sameAuthor } ?: target.copy.path.substringAfterLast('/'),
         )
         _state.update {
             it.copy(

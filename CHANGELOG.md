@@ -8,6 +8,11 @@ recente listada aqui.
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-30
+
+### Corrigido
+- Em conflitos em que os dois lados mostravam o mesmo aparelho (por exemplo, "Este celular" e "Este celular"), eles agora aparecem como **Versão atual** e **Cópia de conflito**, na lista, nos botões de escolha e nas mensagens. O aparelho mostrado na versão atual era só o último a editar o arquivo, e não necessariamente quem estava no conflito.
+
 ## [1.21.0] - 2026-12-10
 
 ### Adicionado

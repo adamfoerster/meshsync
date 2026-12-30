@@ -7,8 +7,7 @@ import com.adamfoerster.meshsync.feature.conflicts.domain.ConflictList
 import com.adamfoerster.meshsync.feature.conflicts.domain.ConflictRepository
 import com.adamfoerster.meshsync.feature.conflicts.domain.model.Conflict
 import com.adamfoerster.meshsync.feature.conflicts.domain.model.ConflictKind
-import com.adamfoerster.meshsync.feature.conflicts.presentation.common.orderedVersions
-import com.adamfoerster.meshsync.feature.conflicts.presentation.common.toUi
+import com.adamfoerster.meshsync.feature.conflicts.presentation.common.versionUis
 import com.adamfoerster.meshsync.feature.conflicts.presentation.common.toUiText
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.Res
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.conflicts_hunks
@@ -49,7 +48,7 @@ class ConflictListViewModel(
     )
 
     private fun Conflict.toItemUi(): ConflictItemUi {
-        val (first, second) = orderedVersions()
+        val (first, second) = versionUis()
         return ConflictItemUi(
             id = id,
             fileName = fileName,
@@ -62,8 +61,8 @@ class ConflictListViewModel(
                 ConflictKind.IMAGE -> UiText.Resource(Res.string.conflicts_kind_image)
                 ConflictKind.BINARY -> UiText.Resource(Res.string.conflicts_kind_binary)
             },
-            first = first.toUi(),
-            second = second.toUi(),
+            first = first,
+            second = second,
         )
     }
 }

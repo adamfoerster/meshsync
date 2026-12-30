@@ -30,6 +30,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -59,6 +60,10 @@ import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_intro_image
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_both
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_both_hint
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_copy
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_copy_hint
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_current
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_current_hint
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_mine
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_mine_hint
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_keep_one
@@ -70,7 +75,6 @@ import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.resolv
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.resolver_not_found
 import com.adamfoerster.meshsync.feature.conflicts.presentation.text.ResolverPhase
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -293,8 +297,12 @@ private fun BinaryConflictScreenPreview() {
 
 @Composable
 private fun keepTitle(version: VersionUi): String =
-    if (version.isLocal) stringResource(Res.string.binary_keep_mine) else stringResource(Res.string.binary_keep_one, version.author.asString())
+    if (version.sameAuthor) {
+        stringResource(if (version.side == VersionSide.CURRENT) Res.string.binary_keep_current else Res.string.binary_keep_copy)
+    } else if (version.isLocal) stringResource(Res.string.binary_keep_mine) else stringResource(Res.string.binary_keep_one, version.author.asString())
 
 @Composable
 private fun keepHint(other: VersionUi): String =
-    if (other.isLocal) stringResource(Res.string.binary_keep_mine_hint) else stringResource(Res.string.binary_keep_one_hint, other.author.asString())
+    if (other.sameAuthor) {
+        stringResource(if (other.side == VersionSide.CURRENT) Res.string.binary_keep_current_hint else Res.string.binary_keep_copy_hint)
+    } else if (other.isLocal) stringResource(Res.string.binary_keep_mine_hint) else stringResource(Res.string.binary_keep_one_hint, other.author.asString())

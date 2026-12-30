@@ -14,6 +14,8 @@ import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.Res
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.difference_final_newline
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.difference_line_endings
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.difference_several
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.side_copy
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.side_current
 
 /** Why two texts with no differing passages are still different files; null when there is nothing to say. */
 fun Set<TextDifference>.toUiText(): UiText? = when {
@@ -37,6 +39,8 @@ data class VersionUi(
     val clock: String?,
     val dayAndTime: UiText?,
     val size: String,
+    /** Both versions would be labelled with the same device, so [author] names the side instead. */
+    val sameAuthor: Boolean = false,
 )
 
 /**
@@ -46,12 +50,28 @@ data class VersionUi(
 fun Conflict.orderedVersions(): Pair<ConflictVersion, ConflictVersion> =
     if (copy.author?.isLocal == true && current.author?.isLocal != true) copy to current else current to copy
 
-fun ConflictVersion.toUi(): VersionUi = VersionUi(
+/**
+ * [orderedVersions] ready for the screens. When both sides have the same author (or both are unknown)
+ * the name says nothing: the current one is only the device that edited the file *last*, not who won
+ * the conflict. The sides are then labelled "current version" and "conflict copy".
+ */
+fun Conflict.versionUis(): Pair<VersionUi, VersionUi> {
+    val sameAuthor = current.author?.id == copy.author?.id
+    val (first, second) = orderedVersions()
+    return first.toUi(sameAuthor) to second.toUi(sameAuthor)
+}
+
+private fun ConflictVersion.toUi(sameAuthor: Boolean): VersionUi = VersionUi(
     side = side,
-    author = author.displayName(),
+    author = when {
+        !sameAuthor -> author.displayName()
+        side == VersionSide.CURRENT -> UiText.Resource(Res.string.side_current)
+        else -> UiText.Resource(Res.string.side_copy)
+    },
     initial = initialOf(author?.name ?: "?"),
     isLocal = author?.isLocal == true,
     clock = modified?.formatClock(),
     dayAndTime = modified?.toDayAndTimeUiText(),
     size = formatBytes(size),
+    sameAuthor = sameAuthor,
 )

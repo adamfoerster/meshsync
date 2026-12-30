@@ -35,6 +35,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -67,6 +68,10 @@ import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.Res
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.resolver_folder
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.resolver_loading
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.resolver_not_found
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_all_copy
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_all_copy_at
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_all_current
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_all_current_at
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_all_from
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_all_from_at
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_all_mine
@@ -95,7 +100,6 @@ import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_s
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_view_compare
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.text_view_result
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -559,6 +563,14 @@ private fun TextConflictScreenPreview() {
 private fun allFrom(version: VersionUi): String {
     val whenModified = version.dayAndTime?.asString()
     val author = version.author.asString()
+    if (version.sameAuthor) {
+        val current = version.side == VersionSide.CURRENT
+        return if (whenModified != null) {
+            stringResource(if (current) Res.string.text_all_current_at else Res.string.text_all_copy_at, whenModified)
+        } else {
+            stringResource(if (current) Res.string.text_all_current else Res.string.text_all_copy)
+        }
+    }
     return when {
         version.isLocal && whenModified != null -> stringResource(Res.string.text_all_mine_at, whenModified)
         version.isLocal -> stringResource(Res.string.text_all_mine)

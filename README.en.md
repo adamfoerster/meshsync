@@ -50,6 +50,8 @@ so it never needs to read `config.xml`. A foreground service (`specialUse`) keep
 Syncthing keeps the losing version as `name.sync-conflict-YYYYMMDD-HHMMSS-<device>.ext`.
 The app scans the folders (again whenever a folder's index changes), identifies who made each version
 (`/rest/db/file` for the current one, the short ID in the name for the copy) and classifies it:
+When both versions would have the same author (or both are unknown), the sides are labelled "Current version" and
+"Conflict copy": the current one’s author is only whoever edited the file last.
 
 - **Text** (UTF-8, up to 2 MB): line-based diff; each differing section is resolved with
   "this phone", "the other device" or "both"; each button has the color of the section it picks

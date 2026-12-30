@@ -14,10 +14,12 @@ import com.adamfoerster.meshsync.feature.conflicts.domain.model.ConflictKind
 import com.adamfoerster.meshsync.feature.conflicts.domain.model.ConflictVersion
 import com.adamfoerster.meshsync.feature.conflicts.domain.model.VersionSide
 import com.adamfoerster.meshsync.feature.conflicts.presentation.common.orderedVersions
-import com.adamfoerster.meshsync.feature.conflicts.presentation.common.toUi
+import com.adamfoerster.meshsync.feature.conflicts.presentation.common.versionUis
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.Res
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_copy_suffix
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_done_both
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_done_copy
+import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_done_current
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_done_mine
 import com.adamfoerster.meshsync.feature.conflicts.presentation.resources.binary_done_one
 import com.adamfoerster.meshsync.feature.conflicts.presentation.text.ResolverPhase
@@ -59,11 +61,12 @@ class BinaryConflictViewModel(
         }
         conflict = found
         copySuffix = getString(Res.string.binary_copy_suffix)
-        val (first, second) = found.orderedVersions()
+        val (first, second) = found.versionUis()
+        val (firstVersion, secondVersion) = found.orderedVersions()
         val isImage = found.kind == ConflictKind.IMAGE
         val previews = if (isImage) {
-            val a = async { preview(found, first) }
-            val b = async { preview(found, second) }
+            val a = async { preview(found, firstVersion) }
+            val b = async { preview(found, secondVersion) }
             a.await() to b.await()
         } else {
             null to null
@@ -78,8 +81,8 @@ class BinaryConflictViewModel(
                 fileName = found.fileName,
                 folderLabel = found.folderLabel,
                 isImage = isImage,
-                first = BinaryVersionUi(first.toUi(), previews.first),
-                second = BinaryVersionUi(second.toUi(), previews.second),
+                first = BinaryVersionUi(first, previews.first),
+                second = BinaryVersionUi(second, previews.second),
                 keepBothName = "$base ($copySuffix)$ext",
             )
         }
@@ -123,7 +126,11 @@ class BinaryConflictViewModel(
                         phase = ResolverPhase.DONE,
                         doneMessage = when (pick) {
                             BinaryPick.BOTH -> UiText.Resource(Res.string.binary_done_both, target.fileName, result.data)
-                            else -> if (kept?.version?.isLocal == true) {
+                            else -> if (kept?.version?.sameAuthor == true) {
+                                UiText.Resource(
+                                    if (kept.version.side == VersionSide.CURRENT) Res.string.binary_done_current else Res.string.binary_done_copy,
+                                )
+                            } else if (kept?.version?.isLocal == true) {
                                 UiText.Resource(Res.string.binary_done_mine)
                             } else {
                                 UiText.Resource(Res.string.binary_done_one, kept?.version?.author ?: UiText.DynamicString(""))

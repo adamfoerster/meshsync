@@ -50,6 +50,8 @@ nunca precisa ler o `config.xml`. Um foreground service (`specialUse`) mantém o
 O Syncthing guarda a versão perdedora como `nome.sync-conflict-AAAAMMDD-HHMMSS-<aparelho>.ext`.
 O app varre as pastas (de novo sempre que o índice de uma pasta muda), identifica quem fez cada versão
 (`/rest/db/file` para a atual, o ID curto no nome para a cópia) e classifica:
+Quando as duas versões teriam o mesmo autor (ou ambos desconhecidos), os lados aparecem como "Versão atual" e
+"Cópia de conflito": o autor da atual é só o último a editar o arquivo.
 
 - **Texto** (UTF-8, até 2 MB): diff por linhas; cada trecho diferente é resolvido com
   "este celular", "o outro aparelho" ou "as duas"; cada botão tem a cor do trecho que escolhe
